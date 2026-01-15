@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: OrderManagementApplication
+    version: 1.0.0
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb
+    driver-class-name: org.postgresql.Driver
+    username: orderuser
+    password: orderpass
+
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: none
+
+
+
+server:
+  servlet:
+    context-path: /orderManagementApplication
+
+security:
+  jwt:
+    secret-key: ${JWT_SECRET_KEY:y7cK8E8Yk3bR9vX5pN6a2JcLZB2y4hFZKpT9mW1x8qQ=}
+    expiration-time: ${JWT_EXPIRATION_TIME:3600000}
+
+logging:
+  level:
+    org.springframework.boot.autoconfigure: warn
