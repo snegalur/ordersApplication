@@ -1,3 +1,5 @@
+![Learning Project](https://img.shields.io/badge/status-learning--project-orange)
+
 ```text
 
 ${AnsiColor.BLUE}
@@ -173,3 +175,19 @@ MIT License
 
 Pull requests are welcome.
 For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+## ⚠️ Disclaimer
+
+This project is a personal learning and experimentation project.
+
+The code may contain bugs, incomplete implementations, or non-production patterns
+
+Security, performance, and best practices may not be fully implemented or validated
+
+The project is not intended for production use
+
+If you choose to reference or reuse this code, you do so at your own risk. The author is not responsible for any issues, damages, or losses arising from its use.
+
+This repository is shared for educational purposes only.

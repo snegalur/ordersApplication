@@ -18,39 +18,59 @@ repositories {
     mavenCentral()
 }
 
+sourceSets {
+    cucumberTest {
+        java {
+            srcDir 'src/cucumber-test/java'
+        }
+        resources {
+            srcDir 'src/cucumber-test/resources'
+        }
+        compileClasspath += sourceSets.main.output + sourceSets.test.output
+        runtimeClasspath += sourceSets.main.output + sourceSets.test.output
+    }
+}
+
 dependencies {
-    // Spring Boot
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-jdbc'
-
-    // Log back dependency
-    implementation 'net.logstash.logback:logstash-logback-encoder:7.4' // check latest
-
-
-    // H2 DB
-    testRuntimeOnly 'com.h2database:h2'
-
-    // Postgresql DB
+    implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
     runtimeOnly 'org.postgresql:postgresql'
-
-    // SpringDoc OpenAPI
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.14'
-
-    // Testing
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-
-    //Spring security
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
-    //JWT
     implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
 
-    // Optional: Cucumber
-    testImplementation 'io.cucumber:cucumber-java:7.11.0'
-    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.11.0'
+    testRuntimeOnly 'com.h2database:h2'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+    // Cucumber (cucumberTest source set)
+    cucumberTestImplementation 'io.cucumber:cucumber-java:7.28.2'
+    cucumberTestImplementation 'io.cucumber:cucumber-junit-platform-engine:7.28.2'
+    cucumberTestImplementation 'io.cucumber:cucumber-spring:7.28.2'
+
+    // RestAssured for cucumberTest
+    cucumberTestImplementation 'io.rest-assured:rest-assured:5.4.0'
+    cucumberTestImplementation 'io.rest-assured:json-path:5.4.0'
+    cucumberTestImplementation 'io.rest-assured:json-schema-validator:5.4.0'
+}
+
+configurations {
+    cucumberTestImplementation.extendsFrom testImplementation
+    cucumberTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+tasks.register('cucumberTest', Test) {
+    description = 'Run Cucumber tests'
+    group = 'verification'
+    testClassesDirs = sourceSets.cucumberTest.output.classesDirs
+    classpath = sourceSets.cucumberTest.runtimeClasspath
+    useJUnitPlatform()
 }
 
 tasks.named('test') {
