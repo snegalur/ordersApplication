@@ -42,7 +42,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return path.startsWith("/h2-console")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/v3/api-docs")
-                || path.startsWith("/v1/api/auth");
+                || path.startsWith("/v1/api/auth")
+                || path.startsWith("/actuator");
     }
 
     @Override
@@ -52,8 +53,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
 
         // Skip JWT for H2, Swagger, Auth
-        if (path.startsWith("/h2-console") || path.startsWith("/swagger-ui")  || path.startsWith("/v3/api-docs")
-                || path.startsWith("/v1/api/auth")) {
+        if (path.startsWith("/h2-console") ||
+                path.startsWith("/swagger-ui")  ||
+                path.startsWith("/v3/api-docs") ||
+                path.startsWith("/actuator/health/**")||
+                path.startsWith("/v1/api/auth")) {
             filterChain.doFilter(request, response);
             return;
         }
